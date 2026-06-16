@@ -1,0 +1,46 @@
+1.Create a simple database schema with at least two tables, one for customers and one for orders,
+and populate them with sample data.\
+-- Create Customers Table
+CREATE TABLE Customers (
+    customer_id INT PRIMARY KEY,
+    customer_name VARCHAR(50),
+    city VARCHAR(50)
+);
+
+-- Create Orders Table
+CREATE TABLE Orders (
+    order_id INT PRIMARY KEY,
+    customer_id INT,
+    order_date DATE,
+    total_value DECIMAL(10,2),
+    FOREIGN KEY (customer_id) REFERENCES Customers(customer_id)
+);
+
+-- Insert Sample Data into Customers
+INSERT INTO Customers VALUES
+(1, 'John', 'New York'),
+(2, 'Alice', 'Los Angeles'),
+(3, 'Bob', 'New York'),
+(4, 'Emma', 'Chicago'),
+(5, 'David', 'Los Angeles');
+
+-- Insert Sample Data into Orders
+INSERT INTO Orders VALUES
+(101, 1, '2024-01-10', 500.00),
+(102, 2, '2024-01-12', 1200.00),
+(103, 3, '2024-01-15', 750.00),
+(104, 4, '2024-01-18', 2000.00),
+(105, 5, '2024-01-20', 300.00),
+(106, 1, '2024-01-22', 1500.00),
+(107, 2, '2024-01-25', 900.00);
+2.Write a SQL query using the WHERE 
+clause to retrieve all customers from a specific city.
+SELECT *
+FROM Customers
+WHERE city = 'New York';
+3.Use the ORDER BY and LIMIT clauses in a query to show the top 5 orders
+with the highest total value, sorted in descending order.
+SELECT *
+FROM Orders
+ORDER BY total_value DESC
+LIMIT 5;
